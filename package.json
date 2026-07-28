@@ -1,0 +1,33 @@
+{
+  "name": "@mrzli-jslib/assert",
+  "version": "0.0.0",
+  "description": "Assert library.",
+  "homepage": "https://github.com/mrzli-jslib/assert#readme",
+  "bugs": {
+    "url": "https://github.com/mrzli-jslib/assert/issues"
+  },
+  "license": "MIT",
+  "author": "Goran Mržljak <goran.mrzljak@mail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrzli-jslib/assert.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsdown": "^0.22.14",
+    "typescript": "^7.0.2"
+  }
+}

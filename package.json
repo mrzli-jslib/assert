@@ -24,9 +24,17 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fix": "bun run fmt && bun run lint:fix",
+    "check": "bun run fmt:check && bun run lint"
   },
   "devDependencies": {
+    "oxfmt": "^0.60.0",
+    "oxlint": "^1.75.0",
     "tsdown": "^0.22.14",
     "typescript": "^7.0.2"
   }

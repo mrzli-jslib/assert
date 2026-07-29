@@ -31,7 +31,9 @@
     "lint:fix": "oxlint --fix",
     "fix": "bun run fmt && bun run lint:fix",
     "check": "bun run fmt:check && bun run lint",
-    "test": "vitest"
+    "test": "vitest run",
+    "preflight": "bun run typecheck && bun run check && bun run test && bun run build",
+    "prepare": "bun run build"
   },
   "devDependencies": {
     "oxfmt": "^0.60.0",

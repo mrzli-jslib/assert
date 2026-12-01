@@ -14,7 +14,7 @@ console.log(ensureNotNullish(value));
 
 ## API
 
-#### `ensureNever`
+### `ensureNever`
 
 Checks at compile time that the value provided to the function is of type `never`, and throws an error naming the value if it is reached at runtime.
 
@@ -25,13 +25,13 @@ If you have the following:
 ```ts
 type Operation = 'add' | 'subtract';
 
-function compute(operation: Operation, op1: number, op2: number): number {
+function compute(operation: Operation, left: number, right: number): number {
   switch (operation) {
     case 'add': {
-      return op1 + op2;
+      return left + right;
     }
     case 'subtract': {
-      return op1 - op2;
+      return left - right;
     }
     default: {
       return ensureNever(operation);
@@ -53,19 +53,19 @@ With the new cases added, it compiles again:
 ```ts
 type Operation = 'add' | 'subtract' | 'multiply' | 'divide';
 
-function compute(operation: Operation, op1: number, op2: number): number {
+function compute(operation: Operation, left: number, right: number): number {
   switch (operation) {
     case 'add': {
-      return op1 + op2;
+      return left + right;
     }
     case 'subtract': {
-      return op1 - op2;
+      return left - right;
     }
     case 'multiply': {
-      return op1 * op2;
+      return left * right;
     }
     case 'divide': {
-      return op1 / op2;
+      return left / right;
     }
     default: {
       return ensureNever(operation);
@@ -74,71 +74,71 @@ function compute(operation: Operation, op1: number, op2: number): number {
 }
 ```
 
-#### `ensureNotNull`
+### `ensureNotNull`
 
-Throws an error if the given value is `null`, otherwise returns the given value, with the type narrowed to exclude `null`.
+Throws an error if the given value is `null`, otherwise returns the given value, with its type narrowed to exclude `null`. It keeps `undefined`, and it also narrows a value of a generic type.
 
 ```ts
-const x: string | null = 'some value';
-const y = ensureNotNull(x);
-// y is equal to 'some value', and has type string
+const maybeName: string | null = 'some value';
+const name = ensureNotNull(maybeName);
+// name is equal to 'some value', and has type string
 ```
 
 ```ts
-const x: string | null = null;
-const y = ensureNotNull(x); // this line will throw
+const maybeName: string | null = null;
+const name = ensureNotNull(maybeName); // this line throws
 ```
 
-#### `ensureNotNullish`
+### `ensureNotNullish`
 
-Throws an error if the given value is `null` or `undefined`, otherwise returns the given value, with the type narrowed to exclude `null` and `undefined`.
-
-```ts
-const x: string | null | undefined = 'some value';
-const y = ensureNotNullish(x);
-// y is equal to 'some value', and has type string
-```
+Throws an error if the given value is `null` or `undefined`, otherwise returns the given value, with its type narrowed to exclude `null` and `undefined`. It also narrows a value of a generic type.
 
 ```ts
-const x: string | null | undefined = null;
-const y = ensureNotNullish(x); // this line will throw
+const maybeName: string | null | undefined = 'some value';
+const name = ensureNotNullish(maybeName);
+// name is equal to 'some value', and has type string
 ```
 
 ```ts
-const x: string | null | undefined = undefined;
-const y = ensureNotNullish(x); // this line will throw
-```
-
-#### `ensureNotUndefined`
-
-Throws an error if the given value is `undefined`, otherwise returns the given value, with the type narrowed to exclude `undefined`.
-
-```ts
-const x: string | undefined = 'some value';
-const y = ensureNotUndefined(x);
-// y is equal to 'some value', and has type string
+const maybeName: string | null | undefined = null;
+const name = ensureNotNullish(maybeName); // this line throws
 ```
 
 ```ts
-const x: string | undefined = undefined;
-const y = ensureNotUndefined(x); // this line will throw
+const maybeName: string | null | undefined = undefined;
+const name = ensureNotNullish(maybeName); // this line throws
 ```
 
-#### `invariant`
+### `ensureNotUndefined`
 
-Throws an error if the given condition is not truthy.
-
-It also narrows the type of any variable used in the condition.
+Throws an error if the given value is `undefined`, otherwise returns the given value, with its type narrowed to exclude `undefined`. It keeps `null`, and it also narrows a value of a generic type.
 
 ```ts
-const x: string | undefined = 'some value';
-invariant(x !== undefined, 'x must be defined');
-// from here on, x is narrowed to string type
+const maybeName: string | undefined = 'some value';
+const name = ensureNotUndefined(maybeName);
+// name is equal to 'some value', and has type string
 ```
 
 ```ts
-const x: string | undefined = undefined;
-invariant(x !== undefined, 'x must be defined'); // this line will throw
+const maybeName: string | undefined = undefined;
+const name = ensureNotUndefined(maybeName); // this line throws
+```
+
+### `invariant`
+
+Throws an error with the given message if the given condition is `false`.
+
+The condition is a `boolean`, so each call states its check as a comparison, such as `name !== undefined`. After the call, TypeScript narrows the types of the values in the condition.
+
+```ts
+const maybeName: string | undefined = 'some value';
+invariant(maybeName !== undefined, 'name must be defined');
+// from here on, maybeName has type string
+```
+
+```ts
+const maybeName: string | undefined = undefined;
+invariant(maybeName !== undefined, 'name must be defined'); // this line throws
 ```
 
 ## License

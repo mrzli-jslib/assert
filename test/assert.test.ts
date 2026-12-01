@@ -11,13 +11,13 @@ import {
   invariant,
 } from '../src/assert';
 
-interface PassThroughCase {
+interface DefinedValueExample {
   readonly description: string;
   readonly input: unknown;
   readonly expected: unknown;
 }
 
-const DEFINED_VALUE_CASES: readonly PassThroughCase[] = [
+const DEFINED_VALUE_EXAMPLES: readonly DefinedValueExample[] = [
   { description: 'returns a string', input: 'some value', expected: 'some value' },
   { description: 'returns zero', input: 0, expected: 0 },
   { description: 'returns an empty string', input: '', expected: '' },
@@ -28,14 +28,14 @@ const DEFINED_VALUE_CASES: readonly PassThroughCase[] = [
 describe('assert', () => {
   describe('ensureNotUndefined()', () => {
     describe('valid', () => {
-      const cases: readonly PassThroughCase[] = [
-        ...DEFINED_VALUE_CASES,
+      const EXAMPLES: readonly DefinedValueExample[] = [
+        ...DEFINED_VALUE_EXAMPLES,
         // The function lets null through, so the test passes it on purpose.
         // oxlint-disable-next-line unicorn/no-null
         { description: 'returns null', input: null, expected: null },
       ];
 
-      for (const { description, input, expected } of cases) {
+      for (const { description, input, expected } of EXAMPLES) {
         it(description, () => {
           const actual = ensureNotUndefined(input);
           expect(actual).toBe(expected);
@@ -48,20 +48,19 @@ describe('assert', () => {
         const call = () => {
           ensureNotUndefined(undefined);
         };
-        expect(call).toThrow(Error);
-        expect(call).toThrow('Value is undefined.');
+        expect(call).toThrow(new Error('Value is undefined.'));
       });
     });
   });
 
   describe('ensureNotNull()', () => {
     describe('valid', () => {
-      const cases: readonly PassThroughCase[] = [
-        ...DEFINED_VALUE_CASES,
+      const EXAMPLES: readonly DefinedValueExample[] = [
+        ...DEFINED_VALUE_EXAMPLES,
         { description: 'returns undefined', input: undefined, expected: undefined },
       ];
 
-      for (const { description, input, expected } of cases) {
+      for (const { description, input, expected } of EXAMPLES) {
         it(description, () => {
           const actual = ensureNotNull(input);
           expect(actual).toBe(expected);
@@ -76,15 +75,14 @@ describe('assert', () => {
           // oxlint-disable-next-line unicorn/no-null
           ensureNotNull(null);
         };
-        expect(call).toThrow(Error);
-        expect(call).toThrow('Value is null.');
+        expect(call).toThrow(new Error('Value is null.'));
       });
     });
   });
 
   describe('ensureNotNullish()', () => {
     describe('valid', () => {
-      for (const { description, input, expected } of DEFINED_VALUE_CASES) {
+      for (const { description, input, expected } of DEFINED_VALUE_EXAMPLES) {
         it(description, () => {
           const actual = ensureNotNullish(input);
           expect(actual).toBe(expected);
@@ -93,65 +91,78 @@ describe('assert', () => {
     });
 
     describe('throws', () => {
-      it('throws an error if the value is null', () => {
-        const call = () => {
+      interface Example {
+        readonly description: string;
+        readonly input: null | undefined;
+        readonly expected: string;
+      }
+
+      const EXAMPLES: readonly Example[] = [
+        {
+          description: 'throws an error if the value is null',
           // The test passes null on purpose: the function under test rejects it.
           // oxlint-disable-next-line unicorn/no-null
-          ensureNotNullish(null);
-        };
-        expect(call).toThrow(Error);
-        expect(call).toThrow('Value is undefined or null.');
-      });
+          input: null,
+          expected: 'Value is undefined or null.',
+        },
+        {
+          description: 'throws an error if the value is undefined',
+          input: undefined,
+          expected: 'Value is undefined or null.',
+        },
+      ];
 
-      it('throws an error if the value is undefined', () => {
-        const call = () => {
-          ensureNotNullish(undefined);
-        };
-        expect(call).toThrow(Error);
-        expect(call).toThrow('Value is undefined or null.');
-      });
+      for (const { description, input, expected } of EXAMPLES) {
+        it(description, () => {
+          const call = () => {
+            ensureNotNullish(input);
+          };
+          expect(call).toThrow(new Error(expected));
+        });
+      }
     });
   });
 
   describe('ensureNever()', () => {
+    interface Example {
+      readonly description: string;
+      readonly input: unknown;
+      readonly expected: string;
+    }
+
+    const EXAMPLES: readonly Example[] = [
+      {
+        description: 'throws an error showing a quoted string value',
+        input: 'multiply',
+        expected: 'Unexpected value: "multiply"',
+      },
+      {
+        description: 'throws an error showing an object value',
+        input: { kind: 'multiply' },
+        expected: 'Unexpected value: {"kind":"multiply"}',
+      },
+      {
+        description: 'throws an error showing an object with a null prototype',
+        input: Object.create(null),
+        expected: 'Unexpected value: {}',
+      },
+      {
+        description: 'throws an error showing a cut long value',
+        input: 'a'.repeat(100),
+        expected: `Unexpected value: "${'a'.repeat(49)}…`,
+      },
+    ];
+
     // Untyped data can reach an exhaustive check, so these tests pass values the type forbids.
-    it('throws an error showing a quoted string value', () => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const unexpectedValue = 'multiply' as never;
-      const call = () => {
-        ensureNever(unexpectedValue);
-      };
-      expect(call).toThrow(Error);
-      expect(call).toThrow('Unexpected value: "multiply"');
-    });
-
-    it('shows an object value', () => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const unexpectedValue = { kind: 'multiply' } as never;
-      const call = () => {
-        ensureNever(unexpectedValue);
-      };
-      expect(call).toThrow('Unexpected value: {"kind":"multiply"}');
-    });
-
-    it('throws the documented error for an object with a null prototype', () => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const unexpectedValue = Object.create(null) as never;
-      const call = () => {
-        ensureNever(unexpectedValue);
-      };
-      expect(call).toThrow(Error);
-      expect(call).toThrow('Unexpected value: {}');
-    });
-
-    it('cuts a long value', () => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const unexpectedValue = 'a'.repeat(100) as never;
-      const call = () => {
-        ensureNever(unexpectedValue);
-      };
-      expect(call).toThrow(`Unexpected value: "${'a'.repeat(49)}…`);
-    });
+    for (const { description, input, expected } of EXAMPLES) {
+      it(description, () => {
+        const call = () => {
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+          ensureNever(input as never);
+        };
+        expect(call).toThrow(new Error(expected));
+      });
+    }
   });
 
   describe('invariant()', () => {
@@ -169,8 +180,7 @@ describe('assert', () => {
         const call = () => {
           invariant(false, 'message');
         };
-        expect(call).toThrow(Error);
-        expect(call).toThrow('message');
+        expect(call).toThrow(new Error('message'));
       });
     });
   });

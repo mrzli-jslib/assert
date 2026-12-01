@@ -1,3 +1,6 @@
+// Identical copies of this file, with its tests, are in the libraries assert
+// and numeric. Change all copies together.
+
 const MAX_LENGTH = 50;
 const ELLIPSIS = '…';
 const OBJECT_PLACEHOLDER = '[object]';

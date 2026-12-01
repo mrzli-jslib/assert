@@ -18,7 +18,7 @@ console.log(ensureNotNullish(value));
 
 Checks at compile time that the value provided to the function is of type `never`.
 
-This can be used to make sure, at compile time, that all cases for a type are handled.
+Use it to make sure, at compile time, that all cases for a type are handled.
 
 If you have the following:
 
@@ -128,7 +128,7 @@ const y = ensureNotUndefined(x); // this line will throw
 
 Throws an error if the given condition is not truthy.
 
-It will also narrow the type of any variable used in the condition.
+It also narrows the type of any variable used in the condition.
 
 ```ts
 const x: string | undefined = 'some value';

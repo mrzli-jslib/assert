@@ -17,6 +17,9 @@ with these rules, unless the code departs from them for a clear reason.
 
 - Judge a design by the quality of the result, not by how little code it
   takes. More types or files are no reason to choose a weaker design.
+- A unit does one job. An option or parameter does not add a second job to
+  it. When a caller needs two steps, such as parsing and then checking a
+  range, it composes two units.
 - Pass a unit what it uses, through its parameters. A unit does not reach for
   a global, a singleton, process state such as environment variables, or an
   effect such as reading the clock or `Math.random`. A library has no entry
@@ -38,6 +41,20 @@ with these rules, unless the code departs from them for a clear reason.
 - Rely only on what a library, a runtime or a tool documents. When no
   documented way exists and the code must rely on other behavior, a comment
   names that behavior and a test covers it.
+- An exported function checks each argument at runtime, also what its type
+  already says, because callers may pass untyped data. It skips a check only
+  when the check is unreasonably costly or complex, and its documentation then
+  says what is not checked and why. For invalid input, it throws an `Error` at
+  once, with the message `'<parameter>' must be <requirement>, got <value>`.
+- A function returns `undefined` for invalid input only when its name ends in
+  `OrUndefined`. A throwing function carries `OrThrow` only when it has such
+  an `OrUndefined` twin, as `parseIntegerOrThrow` does. Other functions throw
+  without a suffix.
+- Express a constraint in the type when TypeScript can. The runtime check
+  above still covers it, for untyped callers. A function that checks a value
+  returns it
+  with a narrowed type, or narrows it with `asserts`, rather than returning a
+  `boolean` the caller must act on.
 
 ## Data and state
 
@@ -53,6 +70,9 @@ with these rules, unless the code departs from them for a clear reason.
   complete input on. Inner functions take complete input and do not fill in
   what their caller left out, not even with a default argument. A constant
   that is part of a unit's contract, such as a format's fixed value, is fine.
+- A public function is the library's external interface, so it may give a
+  trailing parameter a default argument, documented as part of its contract,
+  as `round(value, precision = 0)` does.
 - Use `undefined` for a missing value, not `null`. A function may accept
   `null` where its callers' values hold it, such as a function that checks
   for `null`.
@@ -89,6 +109,9 @@ with these rules, unless the code departs from them for a clear reason.
 
 ## Names, files and order
 
+- The value a function works on comes first, then what configures it. A
+  range is `min, max`, and both bounds are inclusive. A name that echoes a
+  platform function, such as `round`, keeps its meaning and only adds to it.
 - Use no one-letter names, also for loop indexes, lambda parameters and type
   parameters. Name a type parameter `T` followed by what it holds, such as
   `TItem`. Type parameters that are only positions, such as the steps of a
@@ -97,7 +120,10 @@ with these rules, unless the code departs from them for a clear reason.
   locals, parameters, tests, docs and comments. Inside a library, a rename
   updates every use and leaves no alias behind. The exports of `src/index.ts`
   are the library's public interface. Changing or removing one breaks its
-  users, so it is a deliberate decision, never a side effect of a tidy-up.
+  users, so it is the owner's decision, never a side effect of a tidy-up. A
+  new export needs no approval first when it adds correctness, strictness or
+  clarity over the platform, or removes code that callers would otherwise
+  repeat. The owner reviews it afterward.
 - Name files in kebab-case, such as `parse-float.ts`. Use named exports.
 - A folder that offers a unit's parts has an `index.ts` that exports them.
   `src/index.ts` exports the library's public interface.

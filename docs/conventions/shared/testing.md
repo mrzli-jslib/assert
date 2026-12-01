@@ -5,10 +5,13 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 ## Where tests go
 
 - Vitest runs the tests, through the library's `test` script.
-- Tests are in `test/`, one file per source file, named after it:
-  `src/parse-float.ts` is tested in `test/parse-float.test.ts`.
+- Tests are in `test/`, one file per source file, named after it, in the
+  same folders as in `src/`: `src/parse-float.ts` is tested in
+  `test/parse-float.test.ts`, and `src/object/set-fields.ts` in
+  `test/object/set-fields.test.ts`.
 - Code that exists only as types, such as type helpers, gets type tests with
-  Vitest's `expectTypeOf` in `test/<name>.test-d.ts`. Every library runs
+  Vitest's `expectTypeOf` in a `.test-d.ts` file at the same place, such as
+  `test/object/set-fields.test-d.ts`. Every library runs
   Vitest in its typecheck mode, enabled in `vitest.config.ts`, so `test`
   checks them along with the other tests.
 - Code in `src/` gains no code, parameter, optional input or export that

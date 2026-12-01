@@ -86,12 +86,31 @@ describe('assert', () => {
   });
 
   describe('ensureNever()', () => {
+    // Untyped data can reach an exhaustive check, so these tests pass values the type forbids.
     it('throws an error naming a value that reaches it at runtime', () => {
-      // Untyped data can reach an exhaustive check, so the test passes a value the type forbids.
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = 'multiply' as never;
       expect(() => ensureNever(unexpectedValue)).toThrow(Error);
-      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: multiply');
+      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: "multiply"');
+    });
+
+    it('shows an object value', () => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const unexpectedValue = { kind: 'multiply' } as never;
+      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: {"kind":"multiply"}');
+    });
+
+    it('throws the documented error for an object with a null prototype', () => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const unexpectedValue = Object.create(null) as never;
+      expect(() => ensureNever(unexpectedValue)).toThrow(Error);
+      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: {}');
+    });
+
+    it('cuts a long value', () => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const unexpectedValue = 'a'.repeat(100) as never;
+      expect(() => ensureNever(unexpectedValue)).toThrow(`Unexpected value: "${'a'.repeat(49)}…`);
     });
   });
 

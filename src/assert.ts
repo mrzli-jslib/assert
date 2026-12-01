@@ -1,3 +1,5 @@
+import { formatValue } from './format-value';
+
 /**
  * Returns the value with its type narrowed to exclude `undefined`, and throws
  * an `Error` if the value is `undefined`. `null` passes through.
@@ -41,7 +43,8 @@ export function ensureNotNullish<TValue>(value: TValue): NonNullable<TValue> {
  * Marks a branch that the type system proves unreachable, such as the
  * `default` of a switch that handles every case of a union. A new case left
  * unhandled fails to compile. A value that reaches the call at runtime, such
- * as untyped data, throws an `Error` naming it.
+ * as untyped data, throws an `Error` that shows it, quoted if it is a string
+ * and cut to 50 characters if it is longer.
  *
  * @example
  * switch (operation) {
@@ -54,7 +57,7 @@ export function ensureNotNullish<TValue>(value: TValue): NonNullable<TValue> {
  * }
  */
 export function ensureNever(value: never): never {
-  throw new Error(`Unexpected value: ${String(value)}`);
+  throw new Error(`Unexpected value: ${formatValue(value)}`);
 }
 
 /**

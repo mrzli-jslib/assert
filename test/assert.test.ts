@@ -1,3 +1,6 @@
+// Each test that checks whether a call throws wraps it in a local `call`, even when it captures nothing.
+// oxlint-disable unicorn/consistent-function-scoping
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -15,73 +18,98 @@ interface PassThroughCase {
 }
 
 const DEFINED_VALUE_CASES: readonly PassThroughCase[] = [
-  { description: 'a string', input: 'some value', expected: 'some value' },
-  { description: 'zero', input: 0, expected: 0 },
-  { description: 'an empty string', input: '', expected: '' },
-  { description: 'false', input: false, expected: false },
-  { description: 'NaN', input: Number.NaN, expected: Number.NaN },
+  { description: 'returns a string', input: 'some value', expected: 'some value' },
+  { description: 'returns zero', input: 0, expected: 0 },
+  { description: 'returns an empty string', input: '', expected: '' },
+  { description: 'returns false', input: false, expected: false },
+  { description: 'returns NaN', input: Number.NaN, expected: Number.NaN },
 ];
 
 describe('assert', () => {
   describe('ensureNotUndefined()', () => {
-    const cases: readonly PassThroughCase[] = [
-      ...DEFINED_VALUE_CASES,
-      // The function lets null through, so the test passes it on purpose.
-      // oxlint-disable-next-line unicorn/no-null
-      { description: 'null', input: null, expected: null },
-    ];
+    describe('valid', () => {
+      const cases: readonly PassThroughCase[] = [
+        ...DEFINED_VALUE_CASES,
+        // The function lets null through, so the test passes it on purpose.
+        // oxlint-disable-next-line unicorn/no-null
+        { description: 'returns null', input: null, expected: null },
+      ];
 
-    for (const { description, input, expected } of cases) {
-      it(`returns ${description}`, () => {
-        expect(ensureNotUndefined(input)).toBe(expected);
+      for (const { description, input, expected } of cases) {
+        it(description, () => {
+          const actual = ensureNotUndefined(input);
+          expect(actual).toBe(expected);
+        });
+      }
+    });
+
+    describe('throws', () => {
+      it('throws an error if the value is undefined', () => {
+        const call = () => {
+          ensureNotUndefined(undefined);
+        };
+        expect(call).toThrow(Error);
+        expect(call).toThrow('Value is undefined.');
       });
-    }
-
-    it('throws an error if the value is undefined', () => {
-      expect(() => ensureNotUndefined(undefined)).toThrow(Error);
-      expect(() => ensureNotUndefined(undefined)).toThrow('Value is undefined.');
     });
   });
 
   describe('ensureNotNull()', () => {
-    const cases: readonly PassThroughCase[] = [
-      ...DEFINED_VALUE_CASES,
-      { description: 'undefined', input: undefined, expected: undefined },
-    ];
+    describe('valid', () => {
+      const cases: readonly PassThroughCase[] = [
+        ...DEFINED_VALUE_CASES,
+        { description: 'returns undefined', input: undefined, expected: undefined },
+      ];
 
-    for (const { description, input, expected } of cases) {
-      it(`returns ${description}`, () => {
-        expect(ensureNotNull(input)).toBe(expected);
+      for (const { description, input, expected } of cases) {
+        it(description, () => {
+          const actual = ensureNotNull(input);
+          expect(actual).toBe(expected);
+        });
+      }
+    });
+
+    describe('throws', () => {
+      it('throws an error if the value is null', () => {
+        const call = () => {
+          // The test passes null on purpose: the function under test rejects it.
+          // oxlint-disable-next-line unicorn/no-null
+          ensureNotNull(null);
+        };
+        expect(call).toThrow(Error);
+        expect(call).toThrow('Value is null.');
       });
-    }
-
-    it('throws an error if the value is null', () => {
-      // The test passes null on purpose: the function under test rejects it.
-      // oxlint-disable-next-line unicorn/no-null
-      expect(() => ensureNotNull(null)).toThrow(Error);
-      // oxlint-disable-next-line unicorn/no-null
-      expect(() => ensureNotNull(null)).toThrow('Value is null.');
     });
   });
 
   describe('ensureNotNullish()', () => {
-    for (const { description, input, expected } of DEFINED_VALUE_CASES) {
-      it(`returns ${description}`, () => {
-        expect(ensureNotNullish(input)).toBe(expected);
-      });
-    }
-
-    it('throws an error if the value is null', () => {
-      // The test passes null on purpose: the function under test rejects it.
-      // oxlint-disable-next-line unicorn/no-null
-      expect(() => ensureNotNullish(null)).toThrow(Error);
-      // oxlint-disable-next-line unicorn/no-null
-      expect(() => ensureNotNullish(null)).toThrow('Value is undefined or null.');
+    describe('valid', () => {
+      for (const { description, input, expected } of DEFINED_VALUE_CASES) {
+        it(description, () => {
+          const actual = ensureNotNullish(input);
+          expect(actual).toBe(expected);
+        });
+      }
     });
 
-    it('throws an error if the value is undefined', () => {
-      expect(() => ensureNotNullish(undefined)).toThrow(Error);
-      expect(() => ensureNotNullish(undefined)).toThrow('Value is undefined or null.');
+    describe('throws', () => {
+      it('throws an error if the value is null', () => {
+        const call = () => {
+          // The test passes null on purpose: the function under test rejects it.
+          // oxlint-disable-next-line unicorn/no-null
+          ensureNotNullish(null);
+        };
+        expect(call).toThrow(Error);
+        expect(call).toThrow('Value is undefined or null.');
+      });
+
+      it('throws an error if the value is undefined', () => {
+        const call = () => {
+          ensureNotNullish(undefined);
+        };
+        expect(call).toThrow(Error);
+        expect(call).toThrow('Value is undefined or null.');
+      });
     });
   });
 
@@ -90,38 +118,60 @@ describe('assert', () => {
     it('throws an error showing a quoted string value', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = 'multiply' as never;
-      expect(() => ensureNever(unexpectedValue)).toThrow(Error);
-      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: "multiply"');
+      const call = () => {
+        ensureNever(unexpectedValue);
+      };
+      expect(call).toThrow(Error);
+      expect(call).toThrow('Unexpected value: "multiply"');
     });
 
     it('shows an object value', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = { kind: 'multiply' } as never;
-      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: {"kind":"multiply"}');
+      const call = () => {
+        ensureNever(unexpectedValue);
+      };
+      expect(call).toThrow('Unexpected value: {"kind":"multiply"}');
     });
 
     it('throws the documented error for an object with a null prototype', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = Object.create(null) as never;
-      expect(() => ensureNever(unexpectedValue)).toThrow(Error);
-      expect(() => ensureNever(unexpectedValue)).toThrow('Unexpected value: {}');
+      const call = () => {
+        ensureNever(unexpectedValue);
+      };
+      expect(call).toThrow(Error);
+      expect(call).toThrow('Unexpected value: {}');
     });
 
     it('cuts a long value', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = 'a'.repeat(100) as never;
-      expect(() => ensureNever(unexpectedValue)).toThrow(`Unexpected value: "${'a'.repeat(49)}…`);
+      const call = () => {
+        ensureNever(unexpectedValue);
+      };
+      expect(call).toThrow(`Unexpected value: "${'a'.repeat(49)}…`);
     });
   });
 
   describe('invariant()', () => {
-    it('does not throw an error if the condition is true', () => {
-      expect(() => invariant(true, 'message')).not.toThrow();
+    describe('valid', () => {
+      it('does not throw an error if the condition is true', () => {
+        const call = () => {
+          invariant(true, 'message');
+        };
+        expect(call).not.toThrow();
+      });
     });
 
-    it('throws an error if the condition is false', () => {
-      expect(() => invariant(false, 'message')).toThrow(Error);
-      expect(() => invariant(false, 'message')).toThrow('message');
+    describe('throws', () => {
+      it('throws an error if the condition is false', () => {
+        const call = () => {
+          invariant(false, 'message');
+        };
+        expect(call).toThrow(Error);
+        expect(call).toThrow('message');
+      });
     });
   });
 });

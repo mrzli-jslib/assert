@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 /**
  * Checks that a value is not `undefined`, and narrows its type to exclude

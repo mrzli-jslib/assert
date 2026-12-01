@@ -1,11 +1,17 @@
 import { formatValue } from './format-value';
 
 /**
- * Returns the value with its type narrowed to exclude `undefined`, and throws
- * an `Error` if the value is `undefined`. `null` passes through. The name is a
- * short description of the value, used in the error message, which reads
- * `'<name>' must not be undefined, got undefined`. Throws an `Error` if the
- * name is not a string.
+ * Checks that a value is not `undefined`, and narrows its type to exclude
+ * `undefined`. `null` passes through.
+ *
+ * @param value The value to check.
+ * @param name A short description of the value, such as `'deck row front'`,
+ * used in the error message.
+ * @returns The value, with its type narrowed to exclude `undefined`.
+ * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
+ * string.
+ * @throws {Error} `'<name>' must not be undefined, got undefined` if `value`
+ * is `undefined`.
  *
  * @example
  * const row = ensureNotUndefined(rows.get(id), 'deck row');
@@ -20,11 +26,16 @@ export function ensureNotUndefined<TValue>(value: TValue, name: string): TValue 
 }
 
 /**
- * Returns the value with its type narrowed to exclude `null`, and throws an
- * `Error` if the value is `null`. `undefined` passes through. The name is a
- * short description of the value, used in the error message, which reads
- * `'<name>' must not be null, got null`. Throws an `Error` if the name is not
- * a string.
+ * Checks that a value is not `null`, and narrows its type to exclude `null`.
+ * `undefined` passes through.
+ *
+ * @param value The value to check.
+ * @param name A short description of the value, such as `'deck row front'`,
+ * used in the error message.
+ * @returns The value, with its type narrowed to exclude `null`.
+ * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
+ * string.
+ * @throws {Error} `'<name>' must not be null, got null` if `value` is `null`.
  *
  * @example
  * const match = ensureNotNull(/(\d+)/.exec(text), 'number match');
@@ -39,11 +50,18 @@ export function ensureNotNull<TValue>(value: TValue, name: string): TValue & ({}
 }
 
 /**
- * Returns the value with its type narrowed to exclude `null` and `undefined`,
- * and throws an `Error` if the value is either. The name is a short
- * description of the value, used in the error message, which reads
- * `'<name>' must not be null or undefined, got <value>`. Throws an `Error` if
- * the name is not a string.
+ * Checks that a value is neither `null` nor `undefined`, and narrows its type
+ * to exclude both.
+ *
+ * @param value The value to check.
+ * @param name A short description of the value, such as `'deck row front'`,
+ * used in the error message.
+ * @returns The value, with its type narrowed to exclude `null` and
+ * `undefined`.
+ * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
+ * string.
+ * @throws {Error} `'<name>' must not be null or undefined, got <value>` if
+ * `value` is `null` or `undefined`.
  *
  * @example
  * const userName = ensureNotNullish(user.name, 'user name');
@@ -60,11 +78,16 @@ export function ensureNotNullish<TValue>(value: TValue, name: string): NonNullab
 /**
  * Marks a branch that the type system proves unreachable, such as the
  * `default` of a switch that handles every case of a union. A new case left
- * unhandled fails to compile. A value that reaches the call at runtime, such
- * as untyped data, throws an `Error` that shows it, quoted if it is a string
- * and cut to 50 characters if it is longer. A function appears as
- * `[function]`, and an object that cannot be turned into JSON, such as a
- * circular one, as `[object]`.
+ * unhandled fails to compile.
+ *
+ * @param value The value that reached the branch. Its type is `never`, so a
+ * case left unhandled makes the call fail to compile.
+ * @returns Never returns.
+ * @throws {Error} `Unexpected value: <value>` if a value reaches the call at
+ * runtime, such as untyped data. A string appears quoted, a value longer than
+ * 50 characters is cut and ends with `…`, a function appears as `[function]`,
+ * and an object that cannot be turned into JSON, such as a circular one,
+ * appears as `[object]`.
  *
  * @example
  * switch (operation) {
@@ -81,8 +104,12 @@ export function ensureNever(value: never): never {
 }
 
 /**
- * Throws an `Error` with the given message if the condition is `false`. After
- * the call, TypeScript narrows the types of the values in the condition.
+ * Checks a condition, and narrows the types of the values in it. After the
+ * call, TypeScript treats the condition as `true`.
+ *
+ * @param condition The condition that must hold.
+ * @param message The message of the error to throw.
+ * @throws {Error} With `message` as its message, if `condition` is `false`.
  *
  * @example
  * invariant(name !== undefined, 'name must be defined');

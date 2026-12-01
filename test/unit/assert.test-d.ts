@@ -6,7 +6,7 @@ import {
   ensureNotNullish,
   ensureNotUndefined,
   invariant,
-} from '../src/assert';
+} from '../../src/assert';
 
 // Each helper's return type checks that the call narrows a generic value.
 function ensureItemNotUndefined<TItem>(item: TItem): TItem & ({} | null) {

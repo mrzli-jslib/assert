@@ -9,7 +9,7 @@ import {
   ensureNotNullish,
   ensureNotUndefined,
   invariant,
-} from '../src/assert';
+} from '../../src/assert';
 
 interface DefinedValueExample {
   readonly description: string;

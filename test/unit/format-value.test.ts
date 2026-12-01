@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { formatValue } from '../src/format-value';
+import { formatValue } from '../../src/format-value';
 
 function createCircular(): Record<string, unknown> {
   const circular: Record<string, unknown> = {};

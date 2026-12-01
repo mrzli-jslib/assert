@@ -44,7 +44,9 @@ export function ensureNotNullish<TValue>(value: TValue): NonNullable<TValue> {
  * `default` of a switch that handles every case of a union. A new case left
  * unhandled fails to compile. A value that reaches the call at runtime, such
  * as untyped data, throws an `Error` that shows it, quoted if it is a string
- * and cut to 50 characters if it is longer.
+ * and cut to 50 characters if it is longer. A function appears as
+ * `[function]`, and an object that cannot be turned into JSON, such as a
+ * circular one, as `[object]`.
  *
  * @example
  * switch (operation) {

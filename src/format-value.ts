@@ -1,12 +1,16 @@
 const MAX_LENGTH = 50;
 const ELLIPSIS = '…';
 const OBJECT_PLACEHOLDER = '[object]';
+const FUNCTION_PLACEHOLDER = '[function]';
+const HIGH_SURROGATE_START = 0xd800;
+const HIGH_SURROGATE_END = 0xdbff;
 
 /**
  * Formats a value for an error message. Strings are quoted, objects are shown
- * as JSON, and any other value is shown with `String`. A value that cannot be
- * formatted, such as a circular object, is shown as a placeholder. A result
- * longer than 50 characters is truncated and ends with an ellipsis.
+ * as JSON, a function is shown as `[function]`, and any other value is shown
+ * with `String`. An object that cannot be formatted, such as a circular one, is
+ * shown as `[object]`. A result longer than 50 characters is truncated, never
+ * inside a surrogate pair, and ends with an ellipsis.
  */
 export function formatValue(value: unknown): string {
   return truncate(formatUntruncated(value));
@@ -24,7 +28,7 @@ function formatUntruncated(value: unknown): string {
 
   // `String` on a function shows its source, which is long and rarely useful.
   if (typeof value === 'function') {
-    return OBJECT_PLACEHOLDER;
+    return FUNCTION_PLACEHOLDER;
   }
 
   return String(value);
@@ -40,5 +44,13 @@ function stringifyObject(value: object): string {
 }
 
 function truncate(text: string): string {
-  return text.length <= MAX_LENGTH ? text : `${text.slice(0, MAX_LENGTH)}${ELLIPSIS}`;
+  if (text.length <= MAX_LENGTH) {
+    return text;
+  }
+
+  // Lengths count UTF-16 code units, so a cut after a high surrogate would split a pair.
+  const lastUnit = text.charCodeAt(MAX_LENGTH - 1);
+  const isCutInPair = lastUnit >= HIGH_SURROGATE_START && lastUnit <= HIGH_SURROGATE_END;
+  const end = isCutInPair ? MAX_LENGTH - 1 : MAX_LENGTH;
+  return `${text.slice(0, end)}${ELLIPSIS}`;
 }

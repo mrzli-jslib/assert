@@ -87,7 +87,7 @@ describe('assert', () => {
 
   describe('ensureNever()', () => {
     // Untyped data can reach an exhaustive check, so these tests pass values the type forbids.
-    it('throws an error naming a value that reaches it at runtime', () => {
+    it('throws an error showing a quoted string value', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const unexpectedValue = 'multiply' as never;
       expect(() => ensureNever(unexpectedValue)).toThrow(Error);

@@ -21,7 +21,7 @@ describe('format-value', () => {
       { description: 'shows a symbol', input: Symbol('tag'), expected: 'Symbol(tag)' },
       { description: 'shows an object as JSON', input: { id: 1 }, expected: '{"id":1}' },
       { description: 'shows an array as JSON', input: [1, 'b'], expected: '[1,"b"]' },
-      { description: 'replaces a function', input: () => 1, expected: '[object]' },
+      { description: 'shows a function as a placeholder', input: () => 1, expected: '[function]' },
     ];
 
     for (const { description, input, expected } of cases) {
@@ -56,6 +56,17 @@ describe('format-value', () => {
 
     it('truncates a long string', () => {
       expect(formatValue('a'.repeat(100))).toBe(`"${'a'.repeat(49)}…`);
+    });
+
+    it('does not split a surrogate pair when truncating', () => {
+      // The emoji is two code units, and the cut would fall between them.
+      const text = `${'a'.repeat(48)}😀${'b'.repeat(10)}`;
+      expect(formatValue(text)).toBe(`"${'a'.repeat(48)}…`);
+    });
+
+    it('keeps a surrogate pair that ends before the cut', () => {
+      const text = `${'a'.repeat(46)}😀${'b'.repeat(10)}`;
+      expect(formatValue(text)).toBe(`"${'a'.repeat(46)}😀b…`);
     });
 
     it('truncates a long object', () => {

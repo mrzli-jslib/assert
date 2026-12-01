@@ -16,7 +16,7 @@ console.log(ensureNotNullish(value));
 
 ### `ensureNever`
 
-Checks at compile time that the value provided to the function is of type `never`, and throws an error showing the value if it is reached at runtime. The message is `Unexpected value: ` followed by the value: a string in double quotes, an object as JSON, and anything else as plain text. A value longer than 50 characters is cut and ends with `…`.
+Checks at compile time that the value provided to the function is of type `never`, and throws an error showing the value if it is reached at runtime. The message is `Unexpected value: ` followed by the value: a string in double quotes, an object as JSON, a function as `[function]`, and anything else as plain text. An object that cannot be turned into JSON, such as a circular one, appears as `[object]`. A value longer than 50 characters is cut and ends with `…`.
 
 Use it to make sure, at compile time, that all cases for a type are handled. The runtime error catches values outside the type, such as untyped data from outside the program.
 

@@ -2,40 +2,58 @@ import { formatValue } from './format-value';
 
 /**
  * Returns the value with its type narrowed to exclude `undefined`, and throws
- * an `Error` if the value is `undefined`. `null` passes through.
+ * an `Error` if the value is `undefined`. `null` passes through. The name is a
+ * short description of the value, used in the error message, which reads
+ * `'<name>' must not be undefined, got undefined`. Throws an `Error` if the
+ * name is not a string.
  *
  * @example
- * const name = ensureNotUndefined(names.get(id));
- * // name has type string
+ * const row = ensureNotUndefined(rows.get(id), 'deck row');
+ * // row has type Row
  */
-export function ensureNotUndefined<TValue>(value: TValue): TValue & ({} | null) {
-  invariant(value !== undefined, 'Value is undefined.');
+export function ensureNotUndefined<TValue>(value: TValue, name: string): TValue & ({} | null) {
+  checkName(name);
+  if (value === undefined) {
+    throw new Error(`'${name}' must not be undefined, got ${formatValue(value)}`);
+  }
   return value;
 }
 
 /**
  * Returns the value with its type narrowed to exclude `null`, and throws an
- * `Error` if the value is `null`. `undefined` passes through.
+ * `Error` if the value is `null`. `undefined` passes through. The name is a
+ * short description of the value, used in the error message, which reads
+ * `'<name>' must not be null, got null`. Throws an `Error` if the name is not
+ * a string.
  *
  * @example
- * const match = ensureNotNull(/(\d+)/.exec(text));
+ * const match = ensureNotNull(/(\d+)/.exec(text), 'number match');
  * // match has type RegExpExecArray
  */
-export function ensureNotNull<TValue>(value: TValue): TValue & ({} | undefined) {
-  invariant(value !== null, 'Value is null.');
+export function ensureNotNull<TValue>(value: TValue, name: string): TValue & ({} | undefined) {
+  checkName(name);
+  if (value === null) {
+    throw new Error(`'${name}' must not be null, got ${formatValue(value)}`);
+  }
   return value;
 }
 
 /**
  * Returns the value with its type narrowed to exclude `null` and `undefined`,
- * and throws an `Error` if the value is either.
+ * and throws an `Error` if the value is either. The name is a short
+ * description of the value, used in the error message, which reads
+ * `'<name>' must not be null or undefined, got <value>`. Throws an `Error` if
+ * the name is not a string.
  *
  * @example
- * const name = ensureNotNullish(user.name);
- * // name has type string, when user.name has type string | null | undefined
+ * const userName = ensureNotNullish(user.name, 'user name');
+ * // userName has type string, when user.name has type string | null | undefined
  */
-export function ensureNotNullish<TValue>(value: TValue): NonNullable<TValue> {
-  invariant(value !== undefined && value !== null, 'Value is undefined or null.');
+export function ensureNotNullish<TValue>(value: TValue, name: string): NonNullable<TValue> {
+  checkName(name);
+  if (value === undefined || value === null) {
+    throw new Error(`'${name}' must not be null or undefined, got ${formatValue(value)}`);
+  }
   return value;
 }
 
@@ -73,5 +91,12 @@ export function ensureNever(value: never): never {
 export function invariant(condition: boolean, message: string): asserts condition {
   if (!condition) {
     throw new Error(message);
+  }
+}
+
+// A name that is not a string is a programming error, so it fails here instead of ending up in a message.
+function checkName(name: string): void {
+  if (typeof name !== 'string') {
+    throw new Error(`'name' must be a string, got ${formatValue(name)}`);
   }
 }

@@ -8,7 +8,7 @@ Assertion utility functions: `invariant`, guards against `null` and `undefined`,
 import { ensureNotNullish } from '@mrzli-jslib/assert';
 
 const value: string | null | undefined = 'some value';
-console.log(ensureNotNullish(value));
+console.log(ensureNotNullish(value, 'value'));
 // some value
 ```
 
@@ -76,52 +76,58 @@ function compute(operation: Operation, left: number, right: number): number {
 
 ### `ensureNotNull`
 
-Throws an error if the given value is `null`, otherwise returns the given value, with its type narrowed to exclude `null`. It keeps `undefined`, and it also narrows a value of a generic type.
+`ensureNotNull(value, name)` throws an error if the given value is `null`, otherwise returns the given value, with its type narrowed to exclude `null`. It keeps `undefined`, and it also narrows a value of a generic type.
+
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null, got null`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
 
 ```ts
 const maybeName: string | null = 'some value';
-const name = ensureNotNull(maybeName);
+const name = ensureNotNull(maybeName, 'name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | null = null;
-const name = ensureNotNull(maybeName); // this line throws
+const name = ensureNotNull(maybeName, 'name'); // this line throws
 ```
 
 ### `ensureNotNullish`
 
-Throws an error if the given value is `null` or `undefined`, otherwise returns the given value, with its type narrowed to exclude `null` and `undefined`. It also narrows a value of a generic type.
+`ensureNotNullish(value, name)` throws an error if the given value is `null` or `undefined`, otherwise returns the given value, with its type narrowed to exclude `null` and `undefined`. It also narrows a value of a generic type.
+
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null or undefined, got <value>`, where `<value>` is `null` or `undefined`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
 
 ```ts
 const maybeName: string | null | undefined = 'some value';
-const name = ensureNotNullish(maybeName);
+const name = ensureNotNullish(maybeName, 'name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | null | undefined = null;
-const name = ensureNotNullish(maybeName); // this line throws
+const name = ensureNotNullish(maybeName, 'name'); // this line throws
 ```
 
 ```ts
 const maybeName: string | null | undefined = undefined;
-const name = ensureNotNullish(maybeName); // this line throws
+const name = ensureNotNullish(maybeName, 'name'); // this line throws
 ```
 
 ### `ensureNotUndefined`
 
-Throws an error if the given value is `undefined`, otherwise returns the given value, with its type narrowed to exclude `undefined`. It keeps `null`, and it also narrows a value of a generic type.
+`ensureNotUndefined(value, name)` throws an error if the given value is `undefined`, otherwise returns the given value, with its type narrowed to exclude `undefined`. It keeps `null`, and it also narrows a value of a generic type.
+
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be undefined, got undefined`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
 
 ```ts
 const maybeName: string | undefined = 'some value';
-const name = ensureNotUndefined(maybeName);
+const name = ensureNotUndefined(maybeName, 'name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | undefined = undefined;
-const name = ensureNotUndefined(maybeName); // this line throws
+const name = ensureNotUndefined(maybeName, 'name'); // this line throws
 ```
 
 ### `invariant`

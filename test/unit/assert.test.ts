@@ -25,6 +25,26 @@ const DEFINED_VALUE_EXAMPLES: readonly DefinedValueExample[] = [
   { description: 'returns NaN', input: Number.NaN, expected: Number.NaN },
 ];
 
+interface InvalidNameExample {
+  readonly description: string;
+  readonly name: unknown;
+  readonly expected: string;
+}
+
+// Callers may pass untyped data, so these tests pass names the type forbids.
+const INVALID_NAME_EXAMPLES: readonly InvalidNameExample[] = [
+  {
+    description: 'throws an error if the name is undefined',
+    name: undefined,
+    expected: `'name' must be a string, got undefined`,
+  },
+  {
+    description: 'throws an error if the name is a number',
+    name: 5,
+    expected: `'name' must be a string, got 5`,
+  },
+];
+
 describe('assert', () => {
   describe('ensureNotUndefined()', () => {
     describe('valid', () => {
@@ -37,7 +57,7 @@ describe('assert', () => {
 
       for (const { description, input, expected } of EXAMPLES) {
         it(description, () => {
-          const actual = ensureNotUndefined(input);
+          const actual = ensureNotUndefined(input, 'some name');
           expect(actual).toBe(expected);
         });
       }
@@ -46,10 +66,21 @@ describe('assert', () => {
     describe('throws', () => {
       it('throws an error if the value is undefined', () => {
         const call = () => {
-          ensureNotUndefined(undefined);
+          ensureNotUndefined(undefined, 'deck row front');
         };
-        expect(call).toThrow(new Error('Value is undefined.'));
+        const message = `'deck row front' must not be undefined, got undefined`;
+        expect(call).toThrow(new Error(message));
       });
+
+      for (const { description, name, expected } of INVALID_NAME_EXAMPLES) {
+        it(description, () => {
+          const call = () => {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+            ensureNotUndefined('some value', name as string);
+          };
+          expect(call).toThrow(new Error(expected));
+        });
+      }
     });
   });
 
@@ -62,7 +93,7 @@ describe('assert', () => {
 
       for (const { description, input, expected } of EXAMPLES) {
         it(description, () => {
-          const actual = ensureNotNull(input);
+          const actual = ensureNotNull(input, 'some name');
           expect(actual).toBe(expected);
         });
       }
@@ -73,10 +104,21 @@ describe('assert', () => {
         const call = () => {
           // The test passes null on purpose: the function under test rejects it.
           // oxlint-disable-next-line unicorn/no-null
-          ensureNotNull(null);
+          ensureNotNull(null, 'deck row front');
         };
-        expect(call).toThrow(new Error('Value is null.'));
+        const message = `'deck row front' must not be null, got null`;
+        expect(call).toThrow(new Error(message));
       });
+
+      for (const { description, name, expected } of INVALID_NAME_EXAMPLES) {
+        it(description, () => {
+          const call = () => {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+            ensureNotNull('some value', name as string);
+          };
+          expect(call).toThrow(new Error(expected));
+        });
+      }
     });
   });
 
@@ -84,7 +126,7 @@ describe('assert', () => {
     describe('valid', () => {
       for (const { description, input, expected } of DEFINED_VALUE_EXAMPLES) {
         it(description, () => {
-          const actual = ensureNotNullish(input);
+          const actual = ensureNotNullish(input, 'some name');
           expect(actual).toBe(expected);
         });
       }
@@ -103,19 +145,29 @@ describe('assert', () => {
           // The test passes null on purpose: the function under test rejects it.
           // oxlint-disable-next-line unicorn/no-null
           input: null,
-          expected: 'Value is undefined or null.',
+          expected: `'deck row front' must not be null or undefined, got null`,
         },
         {
           description: 'throws an error if the value is undefined',
           input: undefined,
-          expected: 'Value is undefined or null.',
+          expected: `'deck row front' must not be null or undefined, got undefined`,
         },
       ];
 
       for (const { description, input, expected } of INVALID_EXAMPLES) {
         it(description, () => {
           const call = () => {
-            ensureNotNullish(input);
+            ensureNotNullish(input, 'deck row front');
+          };
+          expect(call).toThrow(new Error(expected));
+        });
+      }
+
+      for (const { description, name, expected } of INVALID_NAME_EXAMPLES) {
+        it(description, () => {
+          const call = () => {
+            // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+            ensureNotNullish('some value', name as string);
           };
           expect(call).toThrow(new Error(expected));
         });

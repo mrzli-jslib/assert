@@ -10,15 +10,15 @@ import {
 
 // Each helper's return type checks that the call narrows a generic value.
 function ensureItemNotUndefined<TItem>(item: TItem): TItem & ({} | null) {
-  return ensureNotUndefined(item);
+  return ensureNotUndefined(item, 'item');
 }
 
 function ensureItemNotNull<TItem>(item: TItem): TItem & ({} | undefined) {
-  return ensureNotNull(item);
+  return ensureNotNull(item, 'item');
 }
 
 function ensureItemNotNullish<TItem>(item: TItem): NonNullable<TItem> {
-  return ensureNotNullish(item);
+  return ensureNotNullish(item, 'item');
 }
 
 // The return type is inferred, so the test sees what the call narrows.
@@ -46,6 +46,10 @@ describe('assert', () => {
     it('narrows a generic value', () => {
       expectTypeOf(ensureItemNotUndefined<string | undefined>).returns.toEqualTypeOf<string>();
     });
+
+    it('requires a string name', () => {
+      expectTypeOf(ensureNotUndefined<string>).parameters.toEqualTypeOf<[string, string]>();
+    });
   });
 
   describe('ensureNotNull()', () => {
@@ -66,6 +70,10 @@ describe('assert', () => {
     it('narrows a generic value', () => {
       expectTypeOf(ensureItemNotNull<string | null>).returns.toEqualTypeOf<string>();
     });
+
+    it('requires a string name', () => {
+      expectTypeOf(ensureNotNull<string>).parameters.toEqualTypeOf<[string, string]>();
+    });
   });
 
   describe('ensureNotNullish()', () => {
@@ -85,6 +93,10 @@ describe('assert', () => {
 
     it('narrows a generic value', () => {
       expectTypeOf(ensureItemNotNullish<string | null | undefined>).returns.toEqualTypeOf<string>();
+    });
+
+    it('requires a string name', () => {
+      expectTypeOf(ensureNotNullish<string>).parameters.toEqualTypeOf<[string, string]>();
     });
   });
 

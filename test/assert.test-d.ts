@@ -1,6 +1,12 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import { ensureNever, ensureNotNull, ensureNotNullish, ensureNotUndefined } from '../src/assert';
+import {
+  ensureNever,
+  ensureNotNull,
+  ensureNotNullish,
+  ensureNotUndefined,
+  invariant,
+} from '../src/assert';
 
 // Each helper's return type checks that the call narrows a generic value.
 function ensureItemNotUndefined<TItem>(item: TItem): TItem & ({} | null) {
@@ -13,6 +19,12 @@ function ensureItemNotNull<TItem>(item: TItem): TItem & ({} | undefined) {
 
 function ensureItemNotNullish<TItem>(item: TItem): NonNullable<TItem> {
   return ensureNotNullish(item);
+}
+
+// The return type is inferred, so the test sees what the call narrows.
+function narrowWithInvariant(value: string | undefined) {
+  invariant(value !== undefined, 'value must be defined');
+  return value;
 }
 
 describe('assert', () => {
@@ -84,6 +96,12 @@ describe('assert', () => {
     it('rejects a value that is not never', () => {
       // @ts-expect-error A value left unhandled by an exhaustive check does not compile.
       expectTypeOf(ensureNever).toBeCallableWith('add');
+    });
+  });
+
+  describe('invariant()', () => {
+    it('narrows the values in its condition', () => {
+      expectTypeOf(narrowWithInvariant).returns.toEqualTypeOf<string>();
     });
   });
 });

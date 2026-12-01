@@ -91,13 +91,13 @@ describe('assert', () => {
     });
 
     describe('throws', () => {
-      interface Example {
+      interface InvalidExample {
         readonly description: string;
         readonly input: null | undefined;
         readonly expected: string;
       }
 
-      const EXAMPLES: readonly Example[] = [
+      const INVALID_EXAMPLES: readonly InvalidExample[] = [
         {
           description: 'throws an error if the value is null',
           // The test passes null on purpose: the function under test rejects it.
@@ -112,7 +112,7 @@ describe('assert', () => {
         },
       ];
 
-      for (const { description, input, expected } of EXAMPLES) {
+      for (const { description, input, expected } of INVALID_EXAMPLES) {
         it(description, () => {
           const call = () => {
             ensureNotNullish(input);
@@ -124,13 +124,13 @@ describe('assert', () => {
   });
 
   describe('ensureNever()', () => {
-    interface Example {
+    interface InvalidExample {
       readonly description: string;
       readonly input: unknown;
       readonly expected: string;
     }
 
-    const EXAMPLES: readonly Example[] = [
+    const INVALID_EXAMPLES: readonly InvalidExample[] = [
       {
         description: 'throws an error showing a quoted string value',
         input: 'multiply',
@@ -154,7 +154,7 @@ describe('assert', () => {
     ];
 
     // Untyped data can reach an exhaustive check, so these tests pass values the type forbids.
-    for (const { description, input, expected } of EXAMPLES) {
+    for (const { description, input, expected } of INVALID_EXAMPLES) {
       it(description, () => {
         const call = () => {
           // oxlint-disable-next-line typescript/no-unsafe-type-assertion

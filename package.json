@@ -7,7 +7,7 @@
     "url": "https://github.com/mrzli-jslib/assert/issues"
   },
   "license": "MIT",
-  "author": "Goran Mržljak <goran.mrzljak@mail.com>",
+  "author": "Goran Mržljak <goran.mrzljak@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mrzli-jslib/assert.git"
@@ -27,19 +27,22 @@
     "typecheck": "tsc --noEmit",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix --deny-warnings",
     "fix": "bun run fmt && bun run lint:fix",
     "check": "bun run fmt:check && bun run lint",
     "test": "vitest run",
-    "preflight": "bun run typecheck && bun run check && bun run test && bun run build",
+    "coverage": "vitest run --coverage",
+    "verify": "bun run typecheck && bun run check && bun run test && bun run build",
     "prepare": "bun run build"
   },
   "devDependencies": {
-    "oxfmt": "^0.60.0",
-    "oxlint": "^1.75.0",
-    "tsdown": "^0.22.14",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.10"
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

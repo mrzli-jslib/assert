@@ -1,7 +1,7 @@
 {
   "name": "@mrzli-jslib/assert",
   "version": "0.0.0",
-  "description": "Assert library.",
+  "description": "Assertions that narrow types and fail fast with clear messages.",
   "homepage": "https://github.com/mrzli-jslib/assert#readme",
   "bugs": {
     "url": "https://github.com/mrzli-jslib/assert/issues"

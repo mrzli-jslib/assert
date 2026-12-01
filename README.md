@@ -78,7 +78,7 @@ function compute(operation: Operation, left: number, right: number): number {
 
 `ensureNotNull(value, name)` throws an error if the given value is `null`, otherwise returns the given value, with its type narrowed to exclude `null`. It keeps `undefined`, and it also narrows a value of a generic type.
 
-The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null, got null`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null, got null`. A `name` that is not a non-empty string also throws an error, with the message `'name' must be a non-empty string, got <value>`.
 
 ```ts
 const maybeName: string | null = 'some value';
@@ -95,7 +95,7 @@ const name = ensureNotNull(maybeName, 'user name'); // this line throws
 
 `ensureNotNullish(value, name)` throws an error if the given value is `null` or `undefined`, otherwise returns the given value, with its type narrowed to exclude `null` and `undefined`. It also narrows a value of a generic type.
 
-The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null or undefined, got <value>`, where `<value>` is `null` or `undefined`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be null or undefined, got <value>`, where `<value>` is `null` or `undefined`. A `name` that is not a non-empty string also throws an error, with the message `'name' must be a non-empty string, got <value>`.
 
 ```ts
 const maybeName: string | null | undefined = 'some value';
@@ -117,7 +117,7 @@ const name = ensureNotNullish(maybeName, 'user name'); // this line throws
 
 `ensureNotUndefined(value, name)` throws an error if the given value is `undefined`, otherwise returns the given value, with its type narrowed to exclude `undefined`. It keeps `null`, and it also narrows a value of a generic type.
 
-The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be undefined, got undefined`. A `name` that is not a string also throws an error, with the message `'name' must be a string, got <value>`.
+The `name` is a required, short description of the value, such as `'deck row front'`. The error message is `'<name>' must not be undefined, got undefined`. A `name` that is not a non-empty string also throws an error, with the message `'name' must be a non-empty string, got <value>`.
 
 ```ts
 const maybeName: string | undefined = 'some value';

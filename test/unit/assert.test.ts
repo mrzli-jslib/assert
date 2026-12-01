@@ -36,12 +36,17 @@ const INVALID_NAME_EXAMPLES: readonly InvalidNameExample[] = [
   {
     description: 'throws an error if the name is undefined',
     name: undefined,
-    expected: `'name' must be a string, got undefined`,
+    expected: `'name' must be a non-empty string, got undefined`,
   },
   {
     description: 'throws an error if the name is a number',
     name: 5,
-    expected: `'name' must be a string, got 5`,
+    expected: `'name' must be a non-empty string, got 5`,
+  },
+  {
+    description: 'throws an error if the name is an empty string',
+    name: '',
+    expected: `'name' must be a non-empty string, got ""`,
   },
 ];
 

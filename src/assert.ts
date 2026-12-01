@@ -8,8 +8,8 @@ import { formatValue } from './format-value';
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `undefined`.
- * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
- * string.
+ * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
+ * non-empty string.
  * @throws {Error} `'<name>' must not be undefined, got undefined` if `value`
  * is `undefined`.
  *
@@ -33,8 +33,8 @@ export function ensureNotUndefined<TValue>(value: TValue, name: string): TValue 
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `null`.
- * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
- * string.
+ * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
+ * non-empty string.
  * @throws {Error} `'<name>' must not be null, got null` if `value` is `null`.
  *
  * @example
@@ -58,8 +58,8 @@ export function ensureNotNull<TValue>(value: TValue, name: string): TValue & ({}
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `null` and
  * `undefined`.
- * @throws {Error} `'name' must be a string, got <name>` if `name` is not a
- * string.
+ * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
+ * non-empty string.
  * @throws {Error} `'<name>' must not be null or undefined, got <value>` if
  * `value` is `null` or `undefined`.
  *
@@ -121,9 +121,9 @@ export function invariant(condition: boolean, message: string): asserts conditio
   }
 }
 
-// A name that is not a string is a programming error, so it fails here instead of ending up in a message.
+// A name that is not a non-empty string is a programming error, so it fails here instead of ending up in a message.
 function checkName(name: string): void {
-  if (typeof name !== 'string') {
-    throw new Error(`'name' must be a string, got ${formatValue(name)}`);
+  if (typeof name !== 'string' || name === '') {
+    throw new Error(`'name' must be a non-empty string, got ${formatValue(name)}`);
   }
 }

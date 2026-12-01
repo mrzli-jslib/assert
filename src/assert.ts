@@ -20,7 +20,7 @@ export function ensureNotNullish<TValue>(value: TValue | null | undefined): TVal
 }
 
 export function ensureNever(value: never): never {
-  return value;
+  throw new Error(`Unexpected value: ${String(value)}`);
 }
 
 export function invariant(condition: boolean, message: string): asserts condition {

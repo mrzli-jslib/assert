@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { ensureNotNull, ensureNotNullish, ensureNotUndefined, invariant } from '../src/assert';
+import {
+  ensureNever,
+  ensureNotNull,
+  ensureNotNullish,
+  ensureNotUndefined,
+  invariant,
+} from '../src/assert';
 
 describe('assert', () => {
   describe('invariant()', () => {
@@ -48,6 +54,14 @@ describe('assert', () => {
 
     it('throws an error if the value is undefined', () => {
       expect(() => ensureNotNullish(undefined)).toThrow('Value is undefined or null.');
+    });
+  });
+
+  describe('ensureNever()', () => {
+    it('throws an error naming a value that reaches it at runtime', () => {
+      // Untyped data can reach an exhaustive check, so the test passes a value the type forbids.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      expect(() => ensureNever('multiply' as never)).toThrow('Unexpected value: multiply');
     });
   });
 });

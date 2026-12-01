@@ -16,9 +16,9 @@ console.log(ensureNotNullish(value));
 
 #### `ensureNever`
 
-Checks at compile time that the value provided to the function is of type `never`.
+Checks at compile time that the value provided to the function is of type `never`, and throws an error naming the value if it is reached at runtime.
 
-Use it to make sure, at compile time, that all cases for a type are handled.
+Use it to make sure, at compile time, that all cases for a type are handled. The runtime error catches values outside the type, such as untyped data from outside the program.
 
 If you have the following:
 

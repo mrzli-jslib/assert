@@ -8,8 +8,9 @@ import { formatValue } from './format-value';
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `undefined`.
- * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
- * non-empty string.
+ * @throws {Error} `'name' must be a non-empty string, got <value>` if `name`
+ * is not a non-empty string. `<value>` is the received `name`, formatted as in
+ * the other messages.
  * @throws {Error} `'<name>' must not be undefined, got undefined` if `value`
  * is `undefined`.
  *
@@ -33,8 +34,9 @@ export function ensureNotUndefined<TValue>(value: TValue, name: string): TValue 
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `null`.
- * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
- * non-empty string.
+ * @throws {Error} `'name' must be a non-empty string, got <value>` if `name`
+ * is not a non-empty string. `<value>` is the received `name`, formatted as in
+ * the other messages.
  * @throws {Error} `'<name>' must not be null, got null` if `value` is `null`.
  *
  * @example
@@ -58,8 +60,9 @@ export function ensureNotNull<TValue>(value: TValue, name: string): TValue & ({}
  * used in the error message.
  * @returns The value, with its type narrowed to exclude `null` and
  * `undefined`.
- * @throws {Error} `'name' must be a non-empty string, got <name>` if `name` is not a
- * non-empty string.
+ * @throws {Error} `'name' must be a non-empty string, got <value>` if `name`
+ * is not a non-empty string. `<value>` is the received `name`, formatted as in
+ * the other messages.
  * @throws {Error} `'<name>' must not be null or undefined, got <value>` if
  * `value` is `null` or `undefined`.
  *
@@ -84,7 +87,7 @@ export function ensureNotNullish<TValue>(value: TValue, name: string): NonNullab
  * case left unhandled makes the call fail to compile.
  * @returns Never returns.
  * @throws {Error} `Unexpected value: <value>` if a value reaches the call at
- * runtime, such as untyped data. A string appears quoted, a value longer than
+ * runtime, such as untyped data. A string appears quoted, a result longer than
  * 50 characters is cut and ends with `…`, a function appears as `[function]`,
  * and an object that cannot be turned into JSON, such as a circular one,
  * appears as `[object]`.
@@ -109,7 +112,7 @@ export function ensureNever(value: never): never {
  *
  * @param condition The condition that must hold.
  * @param message The message of the error to throw.
- * @throws {Error} `'message' must be a string, got <message>` if `message` is
+ * @throws {Error} `'message' must be a string, got <value>` if `message` is
  * not a string.
  * @throws {Error} With `message` as its message, if `condition` is `false`.
  *
@@ -126,7 +129,7 @@ export function invariant(condition: boolean, message: string): asserts conditio
   }
 }
 
-// A name that is not a non-empty string is a programming error, so it fails here instead of ending up in a message.
+// A name that is not a non-empty string is a programming error. It fails here, not in a message.
 function checkName(name: string): void {
   if (typeof name !== 'string' || name === '') {
     throw new Error(`'name' must be a non-empty string, got ${formatValue(name)}`);

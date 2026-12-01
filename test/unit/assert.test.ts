@@ -240,13 +240,21 @@ describe('assert', () => {
         expect(call).toThrow(new Error('message'));
       });
 
-      it('throws an error if the message is not a string', () => {
+      it('throws an error if the message is a number', () => {
         const call = () => {
           // Callers may pass untyped data, so this test passes a message the type forbids.
           // oxlint-disable-next-line typescript/no-unsafe-type-assertion
           invariant(true, 5 as unknown as string);
         };
         expect(call).toThrow(new Error(`'message' must be a string, got 5`));
+      });
+
+      it('throws an error if the message is undefined', () => {
+        const call = () => {
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+          invariant(false, undefined as unknown as string);
+        };
+        expect(call).toThrow(new Error(`'message' must be a string, got undefined`));
       });
     });
   });

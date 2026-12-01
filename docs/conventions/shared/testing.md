@@ -5,13 +5,18 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 ## Where tests go
 
 - Vitest runs the tests, through the library's `test` script.
-- Tests are in `test/`, one file per source file, named after it, in the
-  same folders as in `src/`: `src/parse-float.ts` is tested in
-  `test/parse-float.test.ts`, and `src/object/<name>.ts` in
-  `test/object/<name>.test.ts`.
+- Tests are in `test/`, in one folder per kind of test. Today there is one
+  kind, unit tests, in `test/unit/`. Later kinds get sibling folders, such as
+  `test/bench/` for benchmarks and `test/integration/`. A library gets a
+  Vitest project for a kind only when it has a second kind that must run
+  separately, not before.
+- Unit tests are one file per source file, named after it, in the same
+  folders as in `src/`, under `test/unit/`: `src/parse-float.ts` is tested in
+  `test/unit/parse-float.test.ts`, and `src/object/<name>.ts` in
+  `test/unit/object/<name>.test.ts`.
 - Code that exists only as types, such as type helpers, gets type tests with
   Vitest's `expectTypeOf` in a `.test-d.ts` file at the same place, such as
-  `test/object/set-fields.test-d.ts`. Every library runs
+  `test/unit/object/set-fields.test-d.ts`. Every library runs
   Vitest in its typecheck mode, enabled in `vitest.config.ts`, so `test`
   checks them along with the other tests.
 - Code in `src/` gains no code, parameter, optional input or export that
@@ -62,10 +67,10 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 - A test passes in what the code would read from outside, such as a fixed
   value in place of a random one.
 - A test's helpers sit in its file. Helpers that several test files share go
-  in a file of their own in `test/`.
+  in a file of their own in the kind's folder, such as `test/unit/`.
 
 ```ts
-import { parseFloatOrThrow } from '../src/parse-float';
+import { parseFloatOrThrow } from '../../src/parse-float';
 
 describe('parse-float', () => {
   describe('parseFloatOrThrow()', () => {

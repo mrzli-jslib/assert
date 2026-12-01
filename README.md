@@ -82,13 +82,13 @@ The `name` is a required, short description of the value, such as `'deck row fro
 
 ```ts
 const maybeName: string | null = 'some value';
-const name = ensureNotNull(maybeName, 'name');
+const name = ensureNotNull(maybeName, 'user name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | null = null;
-const name = ensureNotNull(maybeName, 'name'); // this line throws
+const name = ensureNotNull(maybeName, 'user name'); // this line throws
 ```
 
 ### `ensureNotNullish`
@@ -99,18 +99,18 @@ The `name` is a required, short description of the value, such as `'deck row fro
 
 ```ts
 const maybeName: string | null | undefined = 'some value';
-const name = ensureNotNullish(maybeName, 'name');
+const name = ensureNotNullish(maybeName, 'user name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | null | undefined = null;
-const name = ensureNotNullish(maybeName, 'name'); // this line throws
+const name = ensureNotNullish(maybeName, 'user name'); // this line throws
 ```
 
 ```ts
 const maybeName: string | null | undefined = undefined;
-const name = ensureNotNullish(maybeName, 'name'); // this line throws
+const name = ensureNotNullish(maybeName, 'user name'); // this line throws
 ```
 
 ### `ensureNotUndefined`
@@ -121,13 +121,13 @@ The `name` is a required, short description of the value, such as `'deck row fro
 
 ```ts
 const maybeName: string | undefined = 'some value';
-const name = ensureNotUndefined(maybeName, 'name');
+const name = ensureNotUndefined(maybeName, 'user name');
 // name is equal to 'some value', and has type string
 ```
 
 ```ts
 const maybeName: string | undefined = undefined;
-const name = ensureNotUndefined(maybeName, 'name'); // this line throws
+const name = ensureNotUndefined(maybeName, 'user name'); // this line throws
 ```
 
 ### `invariant`

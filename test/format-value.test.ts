@@ -29,53 +29,62 @@ describe('format-value', () => {
 
     for (const { description, input, expected } of cases) {
       it(description, () => {
-        expect(formatValue(input)).toBe(expected);
+        const actual = formatValue(input);
+        expect(actual).toBe(expected);
       });
     }
 
     it('formats an object with a null prototype', () => {
       const value = Object.assign(Object.create(null), { id: 1 });
-      expect(formatValue(value)).toBe('{"id":1}');
+      const actual = formatValue(value);
+      expect(actual).toBe('{"id":1}');
     });
 
     it('replaces an object that JSON cannot represent', () => {
       const circular: Record<string, unknown> = {};
       circular['self'] = circular;
-      expect(formatValue(circular)).toBe('[object]');
+      const actual = formatValue(circular);
+      expect(actual).toBe('[object]');
     });
 
     it('replaces an object that JSON turns into nothing', () => {
-      expect(formatValue({ toJSON: () => undefined })).toBe('[object]');
+      const actual = formatValue({ toJSON: () => undefined });
+      expect(actual).toBe('[object]');
     });
 
     it('replaces an object with a BigInt value', () => {
-      expect(formatValue({ id: 1n })).toBe('[object]');
+      const actual = formatValue({ id: 1n });
+      expect(actual).toBe('[object]');
     });
 
     it('keeps a value of exactly 50 characters', () => {
       const text = 'a'.repeat(48);
-      expect(formatValue(text)).toBe(`"${text}"`);
+      const actual = formatValue(text);
+      expect(actual).toBe(`"${text}"`);
     });
 
     it('truncates a long string', () => {
-      expect(formatValue('a'.repeat(100))).toBe(`"${'a'.repeat(49)}…`);
+      const actual = formatValue('a'.repeat(100));
+      expect(actual).toBe(`"${'a'.repeat(49)}…`);
     });
 
     it('does not split a surrogate pair when truncating', () => {
       // The emoji is two code units, and the cut would fall between them.
       const text = `${'a'.repeat(48)}😀${'b'.repeat(10)}`;
-      expect(formatValue(text)).toBe(`"${'a'.repeat(48)}…`);
+      const actual = formatValue(text);
+      expect(actual).toBe(`"${'a'.repeat(48)}…`);
     });
 
     it('keeps a surrogate pair that ends before the cut', () => {
       const text = `${'a'.repeat(46)}😀${'b'.repeat(10)}`;
-      expect(formatValue(text)).toBe(`"${'a'.repeat(46)}😀b…`);
+      const actual = formatValue(text);
+      expect(actual).toBe(`"${'a'.repeat(46)}😀b…`);
     });
 
     it('truncates a long object', () => {
-      const result = formatValue({ text: 'a'.repeat(100) });
-      expect(result).toBe(`{"text":"${'a'.repeat(41)}…`);
-      expect(result).toHaveLength(51);
+      const actual = formatValue({ text: 'a'.repeat(100) });
+      expect(actual).toBe(`{"text":"${'a'.repeat(41)}…`);
+      expect(actual).toHaveLength(51);
     });
   });
 });

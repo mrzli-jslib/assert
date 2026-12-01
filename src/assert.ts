@@ -109,6 +109,8 @@ export function ensureNever(value: never): never {
  *
  * @param condition The condition that must hold.
  * @param message The message of the error to throw.
+ * @throws {Error} `'message' must be a string, got <message>` if `message` is
+ * not a string.
  * @throws {Error} With `message` as its message, if `condition` is `false`.
  *
  * @example
@@ -116,6 +118,9 @@ export function ensureNever(value: never): never {
  * // from here on, name has type string
  */
 export function invariant(condition: boolean, message: string): asserts condition {
+  if (typeof message !== 'string') {
+    throw new Error(`'message' must be a string, got ${formatValue(message)}`);
+  }
   if (!condition) {
     throw new Error(message);
   }

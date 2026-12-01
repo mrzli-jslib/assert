@@ -132,7 +132,7 @@ const name = ensureNotUndefined(maybeName, 'user name'); // this line throws
 
 ### `invariant`
 
-Throws an error with the given message if the given condition is `false`.
+Throws an error with the given message if the given condition is `false`. A `message` that is not a string also throws an error, with the message `'message' must be a string, got <value>`.
 
 The condition is a `boolean`, so each call states its check as a comparison, such as `name !== undefined`. After the call, TypeScript narrows the types of the values in the condition.
 

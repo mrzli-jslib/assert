@@ -143,8 +143,8 @@ with these rules, unless the code departs from them for a clear reason.
 
 A comment says what the code cannot: a contract, a reason, a constraint, a
 unit of measure or an edge case. Leave out comments that restate the code,
-and history. A JSDoc comment on an export describes what it does for its
-users, with an example where that helps.
+and history. A JSDoc comment on an export follows
+[the documentation rules](documentation.md#jsdoc-on-exports).
 
 ## Dependencies
 

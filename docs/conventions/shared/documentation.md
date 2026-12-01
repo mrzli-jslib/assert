@@ -27,5 +27,20 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   `docs/conventions/library.md` for the library's own rules.
 - `docs/conventions/shared/` holds those shared rules. They are copied from
   the meta repository and edited there.
-- Code comments, JSDoc comments on exports included, follow
-  [the code style](code-style.md#comments).
+- Code comments follow [the code style](code-style.md#comments). JSDoc
+  comments on exports also follow the rules below.
+
+## JSDoc on exports
+
+Every public export, meaning everything that `src/index.ts` exports, has a
+JSDoc comment, so that editors show it on hover. The README gives the
+overview. The comment says:
+
+- what the export does,
+- its parameters, with `@param`,
+- what it returns, with `@returns`,
+- what it throws and when, with `@throws`,
+- a short example, with `@example`.
+
+Leave out a part that does not apply, such as `@throws` for a function that
+never throws.

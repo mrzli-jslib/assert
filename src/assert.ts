@@ -1,9 +1,3 @@
-export function invariant(condition: boolean, message: string): asserts condition {
-  if (!condition) {
-    throw new Error(message);
-  }
-}
-
 export function ensureNotUndefined(value: undefined): never;
 export function ensureNotUndefined<TValue>(value: TValue | undefined): TValue;
 export function ensureNotUndefined<TValue>(value: TValue | undefined): TValue {
@@ -27,4 +21,10 @@ export function ensureNotNullish<TValue>(value: TValue | null | undefined): TVal
 
 export function ensureNever(value: never): never {
   return value;
+}
+
+export function invariant(condition: boolean, message: string): asserts condition {
+  if (!condition) {
+    throw new Error(message);
+  }
 }

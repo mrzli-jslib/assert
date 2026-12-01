@@ -29,6 +29,7 @@ describe('assert', () => {
     });
 
     it('throws an error if the value is null', () => {
+      // The test passes null on purpose: the function under test rejects it.
       // oxlint-disable-next-line unicorn/no-null
       expect(() => ensureNotNull(null)).toThrow('Value is null.');
     });
@@ -40,6 +41,7 @@ describe('assert', () => {
     });
 
     it('throws an error if the value is null', () => {
+      // The test passes null on purpose: the function under test rejects it.
       // oxlint-disable-next-line unicorn/no-null
       expect(() => ensureNotNullish(null)).toThrow('Value is undefined or null.');
     });

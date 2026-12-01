@@ -1,12 +1,22 @@
 # Assert
 
-Some assert utility functions.
+Assertion utility functions: `invariant`, guards against `null` and `undefined`, and a compile-time exhaustiveness check.
+
+## Usage
+
+```ts
+import { ensureNotNullish } from '@mrzli-jslib/assert';
+
+const value: string | null | undefined = 'some value';
+console.log(ensureNotNullish(value));
+// some value
+```
 
 ## API
 
 #### `ensureNever`
 
-Used for compile time check to make sure that the value provided to the function is of type `never`.
+Checks at compile time that the value provided to the function is of type `never`.
 
 This can be used to make sure, at compile time, that all cases for a type are handled.
 
@@ -36,9 +46,9 @@ And then you decide to change `Operation`:
 type Operation = 'add' | 'subtract' | 'multiply' | 'divide';
 ```
 
-`compute` function will now complain at compile time until you add cases handling the new `'multiply'` and `'divide'` options, and so exhaustive handling will be ensured at compile time.
+The `compute` function then fails to compile until you add cases handling the `'multiply'` and `'divide'` options, which ensures exhaustive handling at compile time.
 
-After we add the new cases, everything works again:
+With the new cases added, it compiles again:
 
 ```ts
 type Operation = 'add' | 'subtract' | 'multiply' | 'divide';
@@ -130,3 +140,7 @@ invariant(x !== undefined, 'x must be defined');
 const x: string | undefined = undefined;
 invariant(x !== undefined, 'x must be defined'); // this line will throw
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

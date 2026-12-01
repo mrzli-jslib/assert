@@ -1,3 +1,6 @@
+// Identical copies of this file, with the source it tests, are in the
+// libraries assert and numeric. Change all copies together.
+
 import { describe, expect, it } from 'vitest';
 
 import { formatValue } from '../src/format-value';

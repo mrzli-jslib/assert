@@ -4,6 +4,7 @@ import { formatValue } from '@mrzli-jslib/inspect';
  * Checks that a value is not `undefined`, and narrows its type to exclude
  * `undefined`. `null` passes through.
  *
+ * @template TValue The type of the value.
  * @param value The value to check.
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
@@ -30,6 +31,7 @@ export function ensureNotUndefined<TValue>(value: TValue, name: string): TValue 
  * Checks that a value is not `null`, and narrows its type to exclude `null`.
  * `undefined` passes through.
  *
+ * @template TValue The type of the value.
  * @param value The value to check.
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.
@@ -55,6 +57,7 @@ export function ensureNotNull<TValue>(value: TValue, name: string): TValue & ({}
  * Checks that a value is neither `null` nor `undefined`, and narrows its type
  * to exclude both.
  *
+ * @template TValue The type of the value.
  * @param value The value to check.
  * @param name A short description of the value, such as `'deck row front'`,
  * used in the error message.

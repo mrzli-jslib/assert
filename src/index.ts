@@ -1,1 +1,7 @@
-export * from './assert';
+export {
+  ensureNever,
+  ensureNotNull,
+  ensureNotNullish,
+  ensureNotUndefined,
+  invariant,
+} from './assert';
